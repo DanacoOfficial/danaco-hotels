@@ -20,7 +20,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 ### Added
 
 - Workflow of the github variant of the full local verification (`.github/workflows/git-test.yml`), started only by manual dispatch
-  and fetching the verification package from the private source repository with the `DANACO_GIT_TEST_TOKEN` secret;
+  and fetching the verification package from the private source repository and the danaco-quality-check program from the private programs repository with the `DANACO_GIT_TEST_TOKEN` secret;
   the `names` area is skipped because the names dictionary is not available on GitHub machines.
 - Danaco repository template (profile `aplikacja`): community documents, working rules in `docs/conventions/`,
   full local verification, git hooks and the repository layout test.
