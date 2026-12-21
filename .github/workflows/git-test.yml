@@ -1,0 +1,180 @@
+# Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+# Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+# https://github.com/DanacoOfficial | support@danaco-group.pl
+#
+# Module:           .github/workflows/git-test.yml
+# Responsibility:   GitHub Actions workflow of the github variant of danaco-git-test: the full verification on a GitHub machine, started only by manual dispatch.
+# Dependencies:     DanacoOfficial/danaco-code-mcp (danaco_git_test package), DanacoOfficial/danaco-programs (danaco-quality-check)
+# Author:           Danaco Official
+# Version:          0.1.0, 2026-12-21
+# License:          see the LICENSE file or https://www.danaco-group.pl
+
+# Workflow of the github variant of danaco-git-test, written by the `danaco-git-test github install` command.
+# Only danaco-git-test starts it (gh workflow run), one machine per run; repository events never start it.
+name: git-test
+run-name: "git-test ${{ inputs.run_id }} ${{ inputs.machine }}"
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Tested commit (full SHA)"
+        required: true
+        type: string
+      scope:
+        description: "Scope: full or release"
+        required: true
+        default: full
+        type: choice
+        options: [full, release]
+      machine:
+        description: "Platform"
+        required: true
+        type: choice
+        options: [linux, linux-arm64, windows-x64, windows-arm64, android]
+      run_id:
+        description: "Identifier of the danaco-git-test run on the host"
+        required: true
+        type: string
+      areas:
+        description: "Comma-separated areas (empty: all areas of the scope)"
+        required: false
+        default: ""
+        type: string
+      code_ref:
+        description: "Release tag of DanacoOfficial/danaco-code-mcp with the danaco_git_test package"
+        required: true
+        type: string
+permissions:
+  contents: read
+  checks: write
+concurrency:
+  group: git-test-${{ inputs.run_id }}-${{ inputs.machine }}
+  cancel-in-progress: true
+jobs:
+  git-test:
+    runs-on: ${{ fromJSON('{"linux":"ubuntu-latest","linux-arm64":"ubuntu-24.04-arm","windows-x64":"windows-latest","windows-arm64":"windows-11-arm","android":"ubuntu-latest"}')[inputs.machine] }}
+    timeout-minutes: 360
+    steps:
+      - name: Repository at the tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+      - name: danaco_git_test package of the release
+        uses: actions/checkout@v4
+        with:
+          repository: DanacoOfficial/danaco-code-mcp
+          ref: ${{ inputs.code_ref }}
+          token: ${{ secrets.DANACO_GIT_TEST_TOKEN || github.token }}
+          path: .danaco-git-test/code
+          sparse-checkout: services/git-test/src
+      - name: danaco-quality-check program
+        uses: actions/checkout@v4
+        with:
+          repository: DanacoOfficial/danaco-programs
+          ref: main
+          path: .danaco-git-test/programs
+          sparse-checkout: code/quality-check
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Bun
+        if: hashFiles('bun.lock') != ''
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+      - name: pnpm
+        if: hashFiles('pnpm-lock.yaml') != ''
+        uses: pnpm/action-setup@v4
+      - name: pnpm workspace dependencies
+        if: hashFiles('pnpm-lock.yaml') != ''
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile
+          echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Bun workspace dependencies
+        if: hashFiles('bun.lock') != ''
+        shell: bash
+        run: |
+          bun install --frozen-lockfile
+          echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Python tools
+        shell: bash
+        run: python -m pip install --disable-pip-version-check ruff==0.16.7 mypy==2.3.1 pytest==9.1.1 pytest-xdist==3.8.0 hypothesis==6.168.3 mutmut==3.8.0 vulture==2.16 coverage==7.16.2 pytest-cov==7.1.0
+      - name: Security and CI workflow tools
+        if: runner.os == 'Linux' && runner.arch == 'X64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/danaco-tools"
+          mkdir -p "$tools" && cd "$tools"
+          curl -fsSLO "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_checksums.txt" | grep " gitleaks_8.30.1_linux_x64.tar.gz$" | sha256sum -c -
+          tar -xzf "gitleaks_8.30.1_linux_x64.tar.gz" gitleaks
+          curl -fsSLO "https://github.com/google/osv-scanner/releases/download/v2.6.0/osv-scanner_linux_amd64"
+          curl -fsSL "https://github.com/google/osv-scanner/releases/download/v2.6.0/osv-scanner_SHA256SUMS" | grep " osv-scanner_linux_amd64$" | sha256sum -c -
+          mv osv-scanner_linux_amd64 osv-scanner && chmod 0755 osv-scanner
+          curl -fsSLO "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_checksums.txt" | grep " actionlint_1.7.12_linux_amd64.tar.gz$" | sha256sum -c -
+          tar -xzf "actionlint_1.7.12_linux_amd64.tar.gz" actionlint
+          echo "$tools" >> "$GITHUB_PATH"
+      - name: danaco-quality-check installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="$GITHUB_WORKSPACE/.danaco-git-test/programs/code/quality-check"
+          (cd "$code/node" && npm ci --no-audit --no-fund)
+          bin="$RUNNER_TEMP/danaco-bin"
+          mkdir -p "$bin"
+          launcher="$bin/danaco-quality-check"
+          {
+            echo '#!/usr/bin/env bash'
+            echo "code='$code'"
+            # shellcheck disable=SC2016  # the launcher expands the variables when it runs
+            echo 'export PYTHONPATH="$code${PYTHONPATH:+:$PYTHONPATH}"'
+            echo 'exec python -m quality_check "$@"'
+          } > "$launcher"
+          chmod 0755 "$launcher"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            windows_code="$(cygpath -w "$code")"
+            printf '@echo off\r\nset "PYTHONPATH=%s;%%PYTHONPATH%%"\r\npython -m quality_check %%*\r\n' "$windows_code" > "$launcher.cmd"
+          fi
+          echo "$bin" >> "$GITHUB_PATH"
+      - name: Build cache
+        uses: actions/cache@v4
+        with:
+          path: .danaco-git-test/cache
+          key: git-test-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/Cargo.lock', '**/go.sum', '**/package-lock.json', '**/pnpm-lock.yaml', '**/bun.lock', '**/uv.lock', '**/requirements*.txt') }}
+          restore-keys: git-test-${{ runner.os }}-${{ runner.arch }}-
+      - name: danaco-git-test
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: .danaco-git-test/code/services/git-test/src
+          DANACO_CODE_MCP_GIT_TEST_CACHE_DIR: ${{ github.workspace }}/.danaco-git-test/cache
+          DANACO_CODE_MCP_GIT_TEST_RUNS_DIR: ${{ runner.temp }}/git-test-runs
+          XDG_CACHE_HOME: ${{ runner.temp }}/xdg-cache
+          INPUT_COMMIT: ${{ inputs.commit }}
+          INPUT_SCOPE: ${{ inputs.scope }}
+          INPUT_MACHINE: ${{ inputs.machine }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+          INPUT_AREAS: ${{ inputs.areas }}
+          REPORT_FILE: ${{ runner.temp }}/git-test-report.json
+        run: python -m danaco_git_test.github_job --commit "$INPUT_COMMIT" --scope "$INPUT_SCOPE" --machine "$INPUT_MACHINE" --run-id "$INPUT_RUN_ID" --areas "$INPUT_AREAS" --report "$REPORT_FILE"
+      - name: Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: git-test-${{ inputs.machine }}
+          path: ${{ runner.temp }}/git-test-report.json
+          if-no-files-found: warn
+          retention-days: 7
+
+# Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+# Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+# Support: support@danaco-group.pl
