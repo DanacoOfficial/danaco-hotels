@@ -15,10 +15,10 @@
 |---|---|
 | [`product.md`](product.md) | product overview: guest journey, hotel operation, payments, accessibility |
 | [`architecture.md`](architecture.md) | public architecture overview and technology |
-| `conventions/branches-and-releases.md` | branch model, protection of `main`, releases |
-| `conventions/commits.md` | commit format and the DCO sign-off |
-| `conventions/naming.md` | language and naming rules |
-| `conventions/licensing.md` | license and file headers |
+| [`conventions/branches-and-releases.md`](conventions/branches-and-releases.md) | branch model, protection of `main`, releases |
+| [`conventions/commits.md`](conventions/commits.md) | commit format and the DCO sign-off |
+| [`conventions/naming.md`](conventions/naming.md) | language and naming rules |
+| [`conventions/licensing.md`](conventions/licensing.md) | license and file headers |
 
 Internal architecture, decision records and operational procedures are kept in the private source repository.
 
