@@ -19,6 +19,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Added
 
+- Workflow of the github variant of the full local verification (`.github/workflows/git-test.yml`), started only by manual dispatch;
+  the `names` area is skipped because the names dictionary is not available on GitHub machines.
 - Danaco repository template (profile `aplikacja`): community documents, working rules in `docs/conventions/`,
   full local verification, git hooks and the repository layout test.
 - Product page of Danaco Hotels: product overview, capabilities, hotels, languages, public architecture, applications and

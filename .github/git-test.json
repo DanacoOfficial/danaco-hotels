@@ -2,6 +2,7 @@
   "schema": "danaco.git-test/1",
   "mode": "block",
   "base": "origin/main",
+  "skip_areas": ["names"],
   "quality": {"coverage": 100, "mutation": 90},
   "configurability": {"config_modules": [], "external_variables": [], "ignore": ["tools/standard/*", "tools/git-test/*"]},
   "contract": {"directories": ["contracts"], "openapi": "", "base_url_variable": ""}
