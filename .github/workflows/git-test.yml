@@ -4,7 +4,7 @@
 #
 # Module:           .github/workflows/git-test.yml
 # Responsibility:   GitHub Actions workflow of the github variant of danaco-git-test: the full verification on a GitHub machine, started only by manual dispatch.
-# Dependencies:     DanacoOfficial/danaco-code-mcp-src (danaco_git_test package, read with the DANACO_GIT_TEST_TOKEN secret), DanacoOfficial/danaco-programs (danaco-quality-check)
+# Dependencies:     DanacoOfficial/danaco-code-mcp-src (danaco_git_test package, read with the DANACO_GIT_TEST_TOKEN secret), DanacoOfficial/danaco-programs-src (danaco-quality-check, same secret)
 # Author:           Danaco Official
 # Version:          0.1.0, 2026-12-21
 # License:          see the LICENSE file or https://www.danaco-group.pl
@@ -71,8 +71,9 @@ jobs:
       - name: danaco-quality-check program
         uses: actions/checkout@v4
         with:
-          repository: DanacoOfficial/danaco-programs
+          repository: DanacoOfficial/danaco-programs-src
           ref: main
+          token: ${{ secrets.DANACO_GIT_TEST_TOKEN || github.token }}
           path: .danaco-git-test/programs
           sparse-checkout: code/quality-check
       - name: Python
