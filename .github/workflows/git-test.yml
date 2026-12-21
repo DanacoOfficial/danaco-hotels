@@ -56,12 +56,12 @@ jobs:
     timeout-minutes: 360
     steps:
       - name: Repository at the tested commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.commit }}
           fetch-depth: 0
       - name: danaco_git_test package of the release
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: DanacoOfficial/danaco-code-mcp-src
           ref: ${{ inputs.code_ref }}
@@ -69,7 +69,7 @@ jobs:
           path: .danaco-git-test/code
           sparse-checkout: services/git-test/src
       - name: danaco-quality-check program
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: DanacoOfficial/danaco-programs-src
           ref: main
@@ -77,11 +77,11 @@ jobs:
           path: .danaco-git-test/programs
           sparse-checkout: code/quality-check
       - name: Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Bun
@@ -91,7 +91,7 @@ jobs:
           bun-version: "1.4.2"
       - name: pnpm
         if: hashFiles('pnpm-lock.yaml') != ''
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - name: pnpm workspace dependencies
         if: hashFiles('pnpm-lock.yaml') != ''
         shell: bash
@@ -147,7 +147,7 @@ jobs:
           fi
           echo "$bin" >> "$GITHUB_PATH"
       - name: Build cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .danaco-git-test/cache
           key: git-test-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/Cargo.lock', '**/go.sum', '**/package-lock.json', '**/pnpm-lock.yaml', '**/bun.lock', '**/uv.lock', '**/requirements*.txt') }}
@@ -169,7 +169,7 @@ jobs:
         run: python -m danaco_git_test.github_job --commit "$INPUT_COMMIT" --scope "$INPUT_SCOPE" --machine "$INPUT_MACHINE" --run-id "$INPUT_RUN_ID" --areas "$INPUT_AREAS" --report "$REPORT_FILE"
       - name: Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: git-test-${{ inputs.machine }}
           path: ${{ runner.temp }}/git-test-report.json

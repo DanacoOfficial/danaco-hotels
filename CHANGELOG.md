@@ -30,6 +30,9 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 ### Changed
 
 - Test, deployment and documentation indexes describe the existing directories and link every working rule.
+- The `git-test` workflow runs its actions on Node.js 24 (`actions/checkout@v7`, `actions/setup-python@v7`,
+  `actions/setup-node@v7`, `pnpm/action-setup@v6`, `actions/cache@v6`, `actions/upload-artifact@v7`); the Node.js 20
+  versions produced a deprecation warning in every run.
 
 <!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
 <!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->
