@@ -1,0 +1,27 @@
+<!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
+<!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->
+<!-- https://github.com/DanacoOfficial | support@danaco-group.pl -->
+<!-- -->
+<!-- Module:           CHANGELOG.md -->
+<!-- Responsibility:   Records notable changes of Danaco Hotels. -->
+<!-- Dependencies:     none -->
+<!-- Author:           Danaco Official -->
+<!-- Version:          0.1.0, 2026-12-21 -->
+<!-- License:          see the LICENSE file or https://www.danaco-group.pl -->
+
+# Changelog
+
+The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versioning follows
+[Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). Entries go into the sections `Added`, `Changed`,
+`Deprecated`, `Removed`, `Fixed`, `Security`; a release gets the section `## [version] - YYYY-MM-DD`.
+
+## [Unreleased]
+
+### Added
+
+- Danaco repository template (profile `aplikacja`): community documents, working rules in `docs/conventions/`,
+  full local verification, git hooks and the repository layout test.
+
+<!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
+<!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->
+<!-- Support: support@danaco-group.pl -->
