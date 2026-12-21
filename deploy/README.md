@@ -14,7 +14,8 @@
 - The platform is hosted on infrastructure operated by Danaco Holding Group Sp. z o.o. in the European Union.
 - Separate staging and production environments; staging uses synthetic data and test modes of the payment provider and the sales
   channels.
-- Releases are deployed from signed tags; database changes are applied by forward-only migrations.
+- Releases are built from reviewed commits of the main branch and production releases get signed version tags; database changes
+  are applied by forward-only migrations.
 - Traffic is served over TLS with HTTP/3 and strict security headers.
 
 Deployment definitions are private and are not published in this repository.

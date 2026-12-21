@@ -24,6 +24,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - Product page of Danaco Hotels: product overview, capabilities, hotels, languages, public architecture, applications and
   hosting model.
 
+### Changed
+
+- Test, deployment and documentation indexes describe the existing directories and link every working rule.
+
 <!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
 <!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->
 <!-- Support: support@danaco-group.pl -->

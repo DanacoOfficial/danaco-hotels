@@ -11,9 +11,16 @@
 
 # tests/
 
-Cross-cutting tests: `integration/`, `e2e/`, `security/`, `performance/`. Unit tests live in the `tests/` directory of the component.
+Tests of this repository against the Danaco project standard. The tests of the platform components live in the private source
+repository.
 
-`tests/run-all.sh` runs every `tests/**/test-*.sh` file; `tests/repository/test-layout.sh` checks the repository layout.
+| Directory | Content |
+|---|---|
+| `repository/` | layout test of the repository against the project profile |
+| `standard/` | tests of the project standard check, the file headers and the migration rule |
+| `git-test/` | tests of the full local verification |
+
+`tests/run-all.sh` runs every `tests/**/test-*.sh` file and is called by the `pre-push` hook.
 
 <!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
 <!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->
