@@ -4,7 +4,7 @@
 #
 # Module:           .github/workflows/git-test.yml
 # Responsibility:   GitHub Actions workflow of the github variant of danaco-git-test: the full verification on a GitHub machine, started only by manual dispatch.
-# Dependencies:     DanacoOfficial/danaco-code-mcp (danaco_git_test package), DanacoOfficial/danaco-programs (danaco-quality-check)
+# Dependencies:     DanacoOfficial/danaco-code-mcp-src (danaco_git_test package, read with the DANACO_GIT_TEST_TOKEN secret), DanacoOfficial/danaco-programs (danaco-quality-check)
 # Author:           Danaco Official
 # Version:          0.1.0, 2026-12-21
 # License:          see the LICENSE file or https://www.danaco-group.pl
@@ -41,7 +41,7 @@ on:
         default: ""
         type: string
       code_ref:
-        description: "Release tag of DanacoOfficial/danaco-code-mcp with the danaco_git_test package"
+        description: "Release tag or commit of DanacoOfficial/danaco-code-mcp-src with the danaco_git_test package"
         required: true
         type: string
 permissions:
@@ -63,7 +63,7 @@ jobs:
       - name: danaco_git_test package of the release
         uses: actions/checkout@v4
         with:
-          repository: DanacoOfficial/danaco-code-mcp
+          repository: DanacoOfficial/danaco-code-mcp-src
           ref: ${{ inputs.code_ref }}
           token: ${{ secrets.DANACO_GIT_TEST_TOKEN || github.token }}
           path: .danaco-git-test/code
