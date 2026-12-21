@@ -3,7 +3,7 @@
 <!-- https://github.com/DanacoOfficial | support@danaco-group.pl -->
 <!-- -->
 <!-- Module:           README.md -->
-<!-- Responsibility:   Documents Danaco Hotels. -->
+<!-- Responsibility:   Presents the Danaco Hotels product. -->
 <!-- Dependencies:     none -->
 <!-- Author:           Danaco Official -->
 <!-- Version:          0.1.0, 2026-12-21 -->
@@ -16,51 +16,69 @@
 </picture>
 </p>
 
-> **About.** Danaco Hotels: hotel platform for Imperis Hotels — brand website, direct booking, property management, channel manager, CRM and a guest app for Android, in Polish, English and German. Product page; source code is private. Part of [Danaco Official](https://github.com/DanacoOfficial), owned by Danaco Holding Group Sp. z o.o.
+> **About.** Danaco Hotels is the hotel platform behind Imperis Hotels: brand website, direct booking, property management,
+> channel manager, CRM and a guest application for Android, in Polish, English and German. This is the product repository; the
+> source code is private. Part of [Danaco Official](https://github.com/DanacoOfficial), owned by Danaco Holding Group Sp. z o.o.
 
 # Danaco Hotels
 
-Danaco Hotels: hotel platform for Imperis Hotels — brand website, direct booking, property management, channel manager, CRM and a guest app for Android, in Polish, English and German. Product page; source code is private.
+Danaco Hotels is one platform for the whole guest journey and the whole hotel operation of the Imperis Hotels brand, a Polish
+family of boutique premium hotels in historic city centres.
 
-## Status
+## Hotels
 
-Version `0.1.0`, before the first release. Project profile: `aplikacja`. The project follows the Danaco project
-standard.
-
-## Repository layout
-
-Directories required by the `aplikacja` profile: `apps deploy docs tests`. A directory is added when the project uses it;
-empty directories are not created.
-
-| Path | Purpose |
+| Hotel | State |
 |---|---|
-| `docs/` | documentation; working rules in `docs/conventions/` |
-| `tests/` | cross-cutting tests; the repository layout test in `tests/repository/` |
-| `tools/ci/` | check scripts used by the git hooks and the full verification |
-| `tools/git-test/` | full local verification: the `git-test.py` script with levels passes the call to the `danaco_git_test` package of the Danaco MCP server (`tools/git-test/README.md`) |
-| `.github/` | issue and PR templates, the CODEOWNERS file, the verification configuration (`git-test.json`, `git-test-exceptions.tsv`) |
-| `.githooks/` | the `pre-commit` and `pre-push` hooks |
-| `.env.example` | template of the environment variables without values |
+| Imperis Hotel Cieszyn | open |
+| Imperis Hotel Wrocław | coming soon |
+| Imperis Hotel Kraków | coming soon |
 
-## Checks
+## Capabilities
 
-- `pre-commit` hook: file headers, `tools/git-test/git-test.py --level pre-commit` (static analysis of the changed files, configurability, project standard, gitleaks on the staged changes).
-- `pre-push` hook: gitleaks on the pushed range, `tools/git-test/git-test.py --level pre-push` (tests affected by the change) and `tests/run-all.sh`.
-- Before a pull request enters the merge queue: the branch is up to date with `main` and `tools/git-test/git-test.py --level full` exits with code 0. The checks run only locally: GitHub Actions is disabled and the ruleset requires no commit statuses.
-- The hooks are enabled with `git config core.hooksPath .githooks`.
+| For guests | For the hotel |
+|---|---|
+| Brand website with hotel pages, rooms, offers, packages and events | Property management: reservations plan, front desk, housekeeping, folios, reports |
+| Direct booking with cards, BLIK and Przelewy24 | Own channel manager with direct Booking.com and Google Hotel Center connectivity |
+| Guest account with online check-in, check-out and digital key | CRM: guest profiles, segments, promotions, packages, newsletter and SMS campaigns |
+| Hotel guide with maps, routes and city events | Breakfast orders and service requests |
+| Breakfast ordering | Audit trail of reservations, rates and payments |
+| AI concierge available around the clock | Role-based access for the hotel team |
+| Guest application for Android | Interfaces in Polish, English and German |
 
-## Working on the code
+## Languages
 
-Branches, commits, releases and naming are described in `docs/conventions/`, and the contribution rules in `CONTRIBUTING.md`.
-Changes reach `main` only through a pull request and the merge queue.
+Every guest-facing and staff-facing screen, e-mail and message is available in **Polish, English and German**. The repositories
+are maintained in English.
 
-## Security
+## Documentation
 
-Vulnerabilities are reported privately as described in `SECURITY.md`; no public issue is opened for that purpose.
+| Document | Content |
+|---|---|
+| [`docs/product.md`](docs/product.md) | product overview: guest journey, hotel operation, channels and payments |
+| [`docs/architecture.md`](docs/architecture.md) | public architecture overview and technology |
+| [`apps/README.md`](apps/README.md) | the applications of the platform |
+| [`deploy/README.md`](deploy/README.md) | hosting and operation model |
+
+## Repository contents
+
+This repository holds the public description of the product, its documentation and the repository rules. The source code,
+contracts, deployment definitions and identity sources are kept in a private repository and are not published.
+
+| Path | Content |
+|---|---|
+| `apps/`, `deploy/`, `docs/` | public product documentation |
+| `tests/`, `tools/` | checks of this repository against the Danaco project standard |
+| `.github/`, `.githooks/` | issue and pull request templates, ownership, verification configuration and git hooks |
+
+## Contact and security
+
+Questions about the product: support@danaco-group.pl. Vulnerabilities are reported privately as described in
+[`SECURITY.md`](SECURITY.md); no public issue is opened for that purpose.
 
 ## License
 
-All rights reserved, Danaco Holding Group Sp. z o.o. The terms are in the `LICENSE` file.
+All rights reserved, Danaco Holding Group Sp. z o.o. No licence is granted to use, copy, modify or distribute any part of this
+repository or of the software it describes. The terms are in the [`LICENSE`](LICENSE) file.
 
 <!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
 <!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->

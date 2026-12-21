@@ -13,12 +13,14 @@
 
 | Document | Content |
 |---|---|
+| [`product.md`](product.md) | product overview: guest journey, hotel operation, payments, accessibility |
+| [`architecture.md`](architecture.md) | public architecture overview and technology |
 | `conventions/branches-and-releases.md` | branch model, protection of `main`, releases |
 | `conventions/commits.md` | commit format and the DCO sign-off |
 | `conventions/naming.md` | language and naming rules |
 | `conventions/licensing.md` | license and file headers |
 
-Component documentation (`architecture/`, `adr/`, `runbooks/`) is added when the project has it; empty directories are not created.
+Internal architecture, decision records and operational procedures are kept in the private source repository.
 
 <!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
 <!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->
