@@ -13,6 +13,8 @@
 
 | Document | Content |
 |---|---|
+| [`overview.pl.md`](overview.pl.md) | product page in Polish |
+| [`features.md`](features.md), [`features.pl.md`](features.pl.md) | features and their state, in English and Polish |
 | [`product.md`](product.md) | product overview: guest journey, hotel operation, payments, accessibility |
 | [`architecture.md`](architecture.md) | public architecture overview and technology |
 | [`conventions/branches-and-releases.md`](conventions/branches-and-releases.md) | branch model, protection of `main`, releases |
