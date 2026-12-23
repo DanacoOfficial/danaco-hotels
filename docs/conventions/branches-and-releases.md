@@ -23,13 +23,14 @@ The model is trunk-based development: one long-lived branch `main` and short-liv
 
 ## Protection of main
 
-- a change enters through a pull request and the GitHub merge queue (merge commit); the "Merge queue" ruleset has no required
-  commit statuses;
-- tests and checks run only locally: a pull request enters the merge queue when the branch is up to date with `main`
-  and `tools/git-test/git-test.py --level full` exits with code 0; no test or code analysis runs on GitHub (no workflows,
-  GitHub Actions disabled in the repository settings);
-- force-push and deletion of `main` are forbidden;
-- the history of `main` contains merge commits, so the linear history requirement is not enabled (it conflicts with merge commits).
+- a change enters `main` only through a pull request with 0 approvals and without a review by code owners (organization rule); the commits
+  are signed; `main` cannot be deleted (enterprise rule);
+- one pull request is one commit: the pull request is merged by squash (`gh pr merge <number> --squash`), without a review, an approval by a
+  maintainer or a merge queue; the title of the commit follows Conventional Commits and has no length limit;
+- tests and checks run only locally: `tools/git-test/git-test.py --level full` is a report, and a red result before a release is a warning on
+  which Danaco Official decides; no test or code analysis runs on GitHub (no workflows, GitHub Actions disabled in the repository settings);
+- a tag `v*` cannot be deleted or changed (organization rule; the administrator excepted);
+- a push to `main` from a clone gets a reminder from the `pre-push` hook, not a block.
 
 ## Releases
 

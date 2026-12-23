@@ -32,7 +32,7 @@ that contains the script, regardless of the current directory and of the `GIT_*`
 ```text
 python3 -I tools/git-test/git-test.py --level pre-commit   # pre-commit hook: staged changes
 python3 -I tools/git-test/git-test.py --level pre-push     # pre-push hook: files changed relative to the base branch, commits, tests affected by the change
-python3 -I tools/git-test/git-test.py --level full         # before entering the merge queue: all areas of the full scope
+python3 -I tools/git-test/git-test.py --level full         # before a pull request is merged: all areas of the full scope
 python3 -I tools/git-test/git-test.py --level release      # full verification with the dependency audit and the flaky tests
 python3 -I tools/git-test/git-test.py --level full --post-status   # informational danaco/git-test commit status for HEAD
 python3 -I tools/git-test/git-test.py --level full --only 5        # only the selected areas, stages or stage numbers
@@ -130,8 +130,8 @@ The other stage names are area names.
 
 `--post-status` reports the `danaco/git-test` status (state `success` or `failure`, description up to 140 characters) for the HEAD commit with `gh api`
 in the GitHub repository of the `origin` remote address. The status requires the `full` or `release` level without `--only` and `--areas` and a working tree without
-uncommitted changes; every obstacle gives code 2. The status is informational: the ruleset of the `main` branch requires no commit
-statuses, and exit code 0 of the local verification decides whether a pull request enters the merge queue.
+uncommitted changes; every obstacle gives code 2. The status is informational: no ruleset requires a commit
+status, a failed result gets the state `failure`, never `success`, and a red result before a release is a warning.
 
 ## Configuration
 
