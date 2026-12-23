@@ -19,10 +19,10 @@ This document applies to everyone who changes the `danaco-hotels` repository. Th
 2. Commits follow Conventional Commits 1.0.0 with the DCO sign-off (`git commit -s`); the rules are in `docs/conventions/commits.md`.
 3. The `pre-commit` and `pre-push` hooks (enabled with `git config core.hooksPath .githooks`) must pass; they are never bypassed
    with `--no-verify`.
-4. A pull request with the template filled in. Merging only through the GitHub merge queue (merge commit); a direct push to `main`
-   and force-push are blocked by rulesets.
-5. Tests and checks run only locally: before a pull request enters the merge queue, the branch is up to date with `main`
-   and the full local verification `tools/git-test/git-test.py --level full` exits with code 0 (the levels are described in `tools/git-test/README.md`).
+4. A pull request with the template filled in, merged as one commit (`gh pr merge <number> --squash`), without a review or an approval
+   by a maintainer and without a merge queue; `main` changes only through a pull request.
+5. Tests and checks run only locally: the result of the full local verification `tools/git-test/git-test.py --level full` (the levels are
+   described in `tools/git-test/README.md`) is a report, and a red check before a release is a warning.
    No test or code analysis runs on GitHub (no workflows, GitHub Actions disabled, no required statuses).
 6. The project standard check (`tools/standard/check-project-standard.py`) runs in the hooks and in the full verification; its rules and configuration
    are described in `tools/standard/README.md`. The check files are not changed locally.

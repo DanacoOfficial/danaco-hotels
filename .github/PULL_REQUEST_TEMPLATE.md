@@ -6,7 +6,7 @@
 <!-- Responsibility:   Template of the description of a pull request. -->
 <!-- Dependencies:     none -->
 <!-- Author:           Danaco Official -->
-<!-- Version:          0.1.0, 2026-12-21 -->
+<!-- Version:          0.1.0, 2026-12-23 -->
 <!-- License:          see the LICENSE file or https://www.danaco-group.pl -->
 
 ## Description of the change
@@ -21,10 +21,9 @@
 
 ## Checks
 
-- [ ] The `pre-commit` and `pre-push` hooks passed without being bypassed
-- [ ] Tests of the change added or updated; `tests/run-all.sh` passes
+- [ ] The hooks passed without being bypassed; tests of the change added or updated (`tests/run-all.sh` passes)
 - [ ] Documentation updated; an entry in `CHANGELOG.md` when the change is visible to users
-- [ ] Commits follow Conventional Commits 1.0.0 and carry the DCO sign-off (`Signed-off-by`)
+- [ ] The title of the pull request follows Conventional Commits with an area from the list, and the description ends with the footers `Signed-off-by` and `Co-Authored-By`
 - [ ] The change contains no secrets, personal data or server paths in content intended for publication
 
 ## Related issues

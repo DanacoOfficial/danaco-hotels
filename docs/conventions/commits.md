@@ -6,7 +6,7 @@
 <!-- Responsibility:   Format of commit messages and DCO sign-off. -->
 <!-- Dependencies:     none -->
 <!-- Author:           Danaco Official -->
-<!-- Version:          0.1.0, 2026-12-21 -->
+<!-- Version:          0.1.0, 2026-12-23 -->
 <!-- License:          see the LICENSE file or https://www.danaco-group.pl -->
 
 # Commits
@@ -44,13 +44,14 @@ Signed-off-by: Full Name <e-mail address>
 
 ## Scope
 
-The scope is the name of a component or an area of the repository (`deps`, `ci`, `docs`, `tools`, `repository`, the name of a directory in
-`apps/`, `services/` or `packages/`). The scope may be omitted when the change covers many areas.
+The scope is the area of the repository from a list: `deps`, `ci`, `docs`, `tools`, `repository`, `release`, or the name of a directory in
+`apps/`, `services/` or `packages/`. The scope may be omitted when the change covers many areas; a scope outside the list is rejected by
+`tools/ci/check-commits.sh`.
 
 ## Subject
 
 - imperative mood in English (`add`, `fix`, `remove`), starting with a lowercase letter, without a trailing period;
-- the first line has at most 72 characters.
+- the first line has no length limit; it is the title of the pull request and, after a squash merge, the only commit.
 
 ## Body and footers
 
