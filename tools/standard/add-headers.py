@@ -84,13 +84,15 @@ def plan(path: str, text: str, year: str, version: str, allow_placeholder: bool)
         if first is not None and first.startswith("Copyright"):
             return None, ["manual: the file has a foreign or incomplete legal notice"]
         header = wrap(notice_lines(year) + field_lines(path, version), syntax)
+        if path.lower().endswith(standard.ASTRO_EXTENSION) and start == 0:
+            header = ["---"] + header + ["---"]
         lines[start:start] = header + [""]
         changes.append("header")
     elif any(item.startswith("header fields missing") for item in problems):
         lines[start + 3:start + 3] = wrap(field_lines(path, version), syntax)
         changes.append("header fields")
     if any(item.startswith("missing producer footer") for item in problems):
-        footer = wrap([notice_lines(year)[0], standard.HEADER_LICENSE, standard.FOOTER_CONTACT], syntax)
+        footer = wrap([notice_lines(year)[0], standard.HEADER_LICENSE, standard.FOOTER_CONTACT], standard.footer_syntax(path) or syntax)
         while lines and not lines[-1].strip():
             lines.pop()
         lines += [""] + footer

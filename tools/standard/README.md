@@ -57,7 +57,7 @@ A line marked `standard-ok` is skipped by the content rules.
 
 The `headers.required` rule and the `add-headers.py` tool skip by default database migrations (`migrations/**`, `drizzle/**`, `alembic/**`, `flyway/**`, `db/migrate/**`: an applied migration has a checksum, so an added header blocks the deployment), fixtures and test data (`fixtures/**`, `testdata/**`, `seed/**`, `__snapshots__/**`) and data files (`*.csv`, `*.tsv`, `*.ndjson`, `*.jsonl`); the `header_exempt` entries of the configuration are added to this list. The rule also skips files without comments (JSON, `LICENSE`, `NOTICE`), empty files, generated files (the `@generated` or `Code generated … DO NOT EDIT` marker
 in the first 12 lines), minified files (a line longer than 3000 characters) and the files of the `header_exempt` field in `.github/project-standard.json`
-(fnmatch patterns, for example `vendor/**`, `**/fixtures/**`, `**/*.lock`). The comment syntax follows the file type: `#`, `<!-- -->`, `//`, `/* */`, `--`.
+(fnmatch patterns, for example `vendor/**`, `**/fixtures/**`, `**/*.lock`). The comment syntax follows the file type: `#` (also `CODEOWNERS` and files without an extension in `.githooks/`), `<!-- -->`, `//`, `/* */`, `--`, `{/* */}` (`.mdx`, the header after the front matter block). An `.astro` component has the header as `//` comments at the start of the component script (between the `---` lines) and the footer as `{/* */}` comments at the end of the template.
 
 ```text
 python3 -I tools/standard/add-headers.py                        # preview: list of files and changes

@@ -43,7 +43,7 @@ is supported.
 - the GitHub organization security configuration for the repository visibility: the dependency graph, Dependabot alerts
   and Dependabot security updates are enabled; a public repository also has secret scanning with push protection
   and private vulnerability reporting enabled;
-- CodeQL code scanning and GitHub Actions are disabled: tests and quality checks run only locally.
+- CodeQL code scanning is disabled; GitHub Actions is disabled by default; only in a project that needs it does it serve macOS or the time when the machines are busy.
 
 <!-- Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved. -->
 <!-- Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl -->

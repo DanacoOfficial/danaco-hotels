@@ -42,7 +42,14 @@ HASH_EXTENSIONS = {".py", ".sh", ".bash", ".toml", ".yaml", ".yml", ".ini", ".cf
 MARKUP_EXTENSIONS = {".md", ".html", ".htm", ".xml", ".svg"}
 SLASH_EXTENSIONS = {".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".jsx", ".tsx", ".scss", ".go", ".rs", ".c", ".h", ".cpp", ".java", ".kt", ".swift", ".php"}
 DASH_EXTENSIONS = {".sql", ".lua"}
-HASH_FILE_NAMES = {".gitignore", ".gitattributes", ".editorconfig"}
+HASH_FILE_NAMES = {".gitignore", ".gitattributes", ".editorconfig", "CODEOWNERS"}
+#: Directories whose files without an extension are shell scripts with `#` comments (git hooks).
+HASH_DIRECTORIES = (".githooks/",)
+#: MDX documents: JSX expression comments, the header after the front matter.
+JSX_EXTENSIONS = {".mdx"}
+#: Astro components: the header as `//` comments in the component script (front matter), the footer as a JSX expression comment in the template.
+ASTRO_EXTENSION = ".astro"
+JSX_COMMENT = ("{/* ", " */}")
 HEADER_COPYRIGHT = re.compile(r"^Copyright \(c\) \d{4} Danaco Official \| Danaco Holding Group Sp\. z o\.o\. All rights reserved\.$")
 HEADER_LICENSE = "Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl"
 HEADER_CONTACT = "https://github.com/DanacoOfficial | support@danaco-group.pl"
@@ -549,7 +556,20 @@ def comment_syntax(path: str) -> tuple[str, str] | None:
         return "/* ", " */"
     if extension in DASH_EXTENSIONS:
         return "-- ", ""
+    if extension in JSX_EXTENSIONS:
+        return JSX_COMMENT
+    if extension == ASTRO_EXTENSION:
+        return "// ", ""
+    if not extension and path.startswith(HASH_DIRECTORIES):
+        return "# ", ""
     return None
+
+
+def footer_syntax(path: str) -> tuple[str, str] | None:
+    """Returns the comment syntax of the footer: the template comment for an Astro component, otherwise the syntax of the header."""
+    if os.path.splitext(path)[1].lower() == ASTRO_EXTENSION:
+        return JSX_COMMENT
+    return comment_syntax(path)
 
 
 def comment_body(line: str, syntax: tuple[str, str]) -> str | None:
@@ -571,7 +591,9 @@ def header_start(path: str, lines: list[str]) -> int:
         return index + 1
     if extension == ".php" and line.lstrip().startswith("<?php"):
         return index + 1
-    if extension == ".md" and first.strip() == "---":
+    if extension == ASTRO_EXTENSION and first.strip() == "---":
+        return 1
+    if extension in (".md", ".mdx") and first.strip() == "---":
         for position in range(1, len(lines)):
             if lines[position].strip() in ("---", "..."):
                 return position + 1
@@ -612,7 +634,8 @@ def header_problems(path: str, text: str) -> list[str]:
         missing = [name for name in HEADER_FIELDS if name not in names]
         if missing:
             problems.append("header fields missing: " + ", ".join(missing))
-    last = [comment_body(line, syntax) or "" for line in [item for item in lines if item.strip()][-3:]]
+    closing = footer_syntax(path) or syntax
+    last = [comment_body(line, closing) or "" for line in [item for item in lines if item.strip()][-3:]]
     if len(last) < 3 or not HEADER_COPYRIGHT.match(last[0]) or last[1] != HEADER_LICENSE or last[2] != FOOTER_CONTACT:
         problems.append("missing producer footer (three comment lines at the end of the file)")
     return problems
