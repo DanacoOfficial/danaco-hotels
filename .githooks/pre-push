@@ -4,21 +4,23 @@
 # https://github.com/DanacoOfficial | support@danaco-group.pl
 #
 # Module:           .githooks/pre-push
-# Responsibility:   Pre-push hook: no push to main, gitleaks on the pushed range, pre-push level of the local verification.
+# Responsibility:   Pre-push hook: reminder about a push to main, gitleaks on the pushed range, report of the area config, the project's own checks.
 # Dependencies:     tools/git-test/git-test.py, gitleaks
 # Author:           Danaco Official
-# Version:          0.1.0, 2026-12-21
+# Version:          0.1.0, 2026-12-23
 # License:          see the LICENSE file or https://www.danaco-group.pl
 
-# Pre-push hook: reminds about the pull request at a push to main, runs gitleaks on the pushed range and the tests.
-# Changes reach main through a pull request merged as one commit (squash).
+# Pre-push hook: gitleaks on the pushed range, the report of the area config without a block and the project's own checks. A push to main gets
+# a reminder about the pull request and is not rejected. The full tests run once, at the release.
 set -euo pipefail
 
 zero=0000000000000000000000000000000000000000
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 
+references=$(cat)
 while read -r _ local_sha remote_ref remote_sha; do
+  [ -n "${remote_ref:-}" ] || continue
   if [ "$remote_ref" = "refs/heads/main" ]; then
     echo "pre-push: a push to main; an ordinary change goes through a branch and a pull request" >&2
   fi
@@ -26,7 +28,7 @@ while read -r _ local_sha remote_ref remote_sha; do
     continue
   fi
   if [ "$remote_sha" = "$zero" ]; then
-    range="$local_sha"
+    range="$local_sha --not --remotes=${1:-origin}"
   else
     range="$remote_sha..$local_sha"
   fi
@@ -36,6 +38,15 @@ while read -r _ local_sha remote_ref remote_sha; do
     echo "pre-push: the gitleaks program is missing; install it before pushing" >&2
     exit 1
   fi
-done
+done <<< "$references"
 
-python3 -I tools/git-test/git-test.py --root "$root" --level pre-push --only static,tests,config,standard
+python3 -I tools/git-test/git-test.py --root "$root" --level pre-push --only config --mode report
+
+# The project's own checks; they get the same arguments and the list of references.
+if [ -f .githooks/project/pre-push ]; then
+  bash .githooks/project/pre-push "$@" <<< "$references"
+fi
+
+# Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.
+# Use is subject to license terms: see the LICENSE file or https://www.danaco-group.pl
+# Support: support@danaco-group.pl

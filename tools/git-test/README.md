@@ -6,12 +6,12 @@
 <!-- Responsibility:   Describes the local full verification: package lookup, levels, areas, configuration, exceptions and the commit status. -->
 <!-- Dependencies:     none -->
 <!-- Author:           Danaco Official -->
-<!-- Version:          0.1.0, 2026-12-21 -->
+<!-- Version:          0.1.0, 2026-12-23 -->
 <!-- License:          see the LICENSE file or https://www.danaco-group.pl -->
 
 # Full local verification
 
-The verification runs only locally; no test or code analysis runs on GitHub (GitHub Actions disabled).
+The verification runs on the server; Linux and Windows are built and tested on the machines, and GitHub Actions (disabled by default) serves macOS or the time when the machines are busy in a project that needs it.
 The `tools/git-test/git-test.py` script has no checks of its own: it passes the call to the
 `danaco_git_test` package (the `danaco-git-test` command), the same library the `GitTest` MCP tool uses. The script is identical in every
 Danaco repository. The check areas, the rules and the corpus of injected defects live only in the package (the `danaco-code-mcp` repository, directory
@@ -32,9 +32,9 @@ that contains the script, regardless of the current directory and of the `GIT_*`
 ```text
 python3 -I tools/git-test/git-test.py --level pre-commit   # pre-commit hook: staged changes
 python3 -I tools/git-test/git-test.py --level pre-push     # pre-push hook: files changed relative to the base branch, commits, tests affected by the change
-python3 -I tools/git-test/git-test.py --level full         # before a pull request is merged: all areas of the full scope
+python3 -I tools/git-test/git-test.py --level full         # full verification: all areas of the full scope
 python3 -I tools/git-test/git-test.py --level release      # full verification with the dependency audit and the flaky tests
-python3 -I tools/git-test/git-test.py --level full --post-status   # informational danaco/git-test commit status for HEAD
+python3 -I tools/git-test/git-test.py --level full --post-status   # danaco/git-test commit status for HEAD, required to merge a release
 python3 -I tools/git-test/git-test.py --level full --only 5        # only the selected areas, stages or stage numbers
 python3 -I tools/git-test/git-test.py --list-areas                 # areas, stages and configuration variables without running anything
 ```
@@ -59,7 +59,7 @@ so the variant is not a required merge check.
 | `--base` | the base branch of comparisons | `DANACO_CODE_MCP_GIT_TEST_BASE`, the `base` field, `origin/main` |
 | `--mutation-scope` | `changed` (files changed relative to the base) or `all` (the whole repository) in the `full` scope | `changed` |
 | `--json`, `--format json` | machine-readable result with the fields `passed`, `level`, `result_mode`, `findings_total`, `by_rule`, `results` | text |
-| `--post-status`, `--target-url` | informational `danaco/git-test` commit status and the report address | none |
+| `--post-status`, `--target-url` | `danaco/git-test` commit status and the report address | none |
 
 Exit codes: 0 passed or `report` mode, 1 failure in `block` mode, 2 invocation, configuration or status reporting error, or a missing package.
 A missing required program gives a `missing` step (not checked): in `block` mode of the `full` and `release` scopes it is a failure, in the other cases
@@ -130,8 +130,9 @@ The other stage names are area names.
 
 `--post-status` reports the `danaco/git-test` status (state `success` or `failure`, description up to 140 characters) for the HEAD commit with `gh api`
 in the GitHub repository of the `origin` remote address. The status requires the `full` or `release` level without `--only` and `--areas` and a working tree without
-uncommitted changes; every obstacle gives code 2. The status is informational: no ruleset requires a commit
-status, a failed result gets the state `failure`, never `success`, and a red result before a release is a warning.
+uncommitted changes; every obstacle gives code 2. A failed result gets the state `failure`, never `success`. The command `danaco-repository-release`
+reads this status: with `mode` `block` a failed verification stops the release, and with `report` or with the explicit option
+`--accept-failed-checks REASON` (a decision of Danaco Official, with a reason) the result is a warning written to the release notes.
 
 ## Configuration
 
